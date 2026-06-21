@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book Seats: {{ route.source }} to {{ route.destination }}</h2>
+<p>Fare per seat: ₹<span id="fareAmount">{{ route.fare }}</span></p>
+
+<form method="POST">
+    <div class="form-group">
+        <input type="text" name="passenger_name" placeholder="Passenger Name" required>
+    </div>
+    
+    <h3>Select Seats (1-40)</h3>
+    <div class="seat-container">
+        {% for i in range(1, 41) %}
+        <div class="seat-box">
+            <input type="checkbox" id="seat{{ i }}" name="seats" value="{{ i }}" 
+                   {% if i in booked_seats %}disabled{% endif %} onchange="calcTotal()">
+            <label class="seat-label" for="seat{{ i }}">{{ i }}</label>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h3 style="margin-top: 20px;">Total Fare: ₹<span id="totalFareDisplay">0.00</span></h3>
+    <button type="submit">Confirm Booking</button>
+</form>
+
+<script>
+    function calcTotal() {
+        const checkboxes = document.querySelectorAll('input[name="seats"]:checked');
+        const fare = parseFloat(document.getElementById('fareAmount').innerText);
+        const total = checkboxes.length * fare;
+        document.getElementById('totalFareDisplay').innerText = total.toFixed(2);
+    }
+</script>
+{% endblock %}

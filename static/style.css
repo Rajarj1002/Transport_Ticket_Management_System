@@ -1,0 +1,274 @@
+/* --- 1. CSS VARIABLES & THEME --- */
+:root {
+    --primary: #4f46e5;       /* Modern Indigo */
+    --primary-hover: #4338ca;
+    --secondary: #1e293b;     /* Slate Dark */
+    --background: #f1f5f9;    /* Slate Light */
+    --surface: #ffffff;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;       /* Emerald Green */
+    --danger: #ef4444;        /* Red */
+    --warning: #f59e0b;       /* Amber */
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --transition: all 0.2s ease-in-out;
+}
+
+/* --- 2. GLOBAL RESET & TYPOGRAPHY --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--secondary);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+a { text-decoration: none; color: var(--primary); transition: var(--transition); }
+a:hover { color: var(--primary-hover); }
+
+/* --- 3. NAVIGATION BAR --- */
+.navbar {
+    background-color: var(--secondary);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar a {
+    color: #e2e8f0;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.navbar a:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* --- 4. MAIN CONTAINER & CARDS --- */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* --- 5. FORMS & INPUTS --- */
+.form-group { margin-bottom: 20px; }
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+input[type="text"], 
+input[type="number"], 
+input[type="date"], 
+input[type="password"],
+input[type="datetime-local"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+    background-color: #f8fafc;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* --- 6. BUTTONS --- */
+button {
+    padding: 12px 24px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+button:active { transform: translateY(0); }
+
+/* --- 7. FLASH MESSAGES (ALERTS) --- */
+.flash {
+    padding: 15px 20px;
+    background-color: #fee2e2;
+    color: var(--danger);
+    border-left: 5px solid var(--danger);
+    margin-bottom: 25px;
+    border-radius: 4px;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- 8. TABLES --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 15px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: #f1f5f9; }
+
+/* Status Badges */
+.status-BOOKED {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-CANCELLED {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* --- 9. SEAT MAP (Bus Layout) --- */
+/* Formats the 40 seats into an actual bus shape: 4 columns, gap in the middle */
+.seat-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.5fr 1fr 1fr; /* Middle column acts as the aisle */
+    gap: 12px;
+    max-width: 450px;
+    margin: 30px auto;
+    background: #e2e8f0;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    border: 8px solid #cbd5e1; /* Represents the bus walls */
+}
+
+.seat-box { position: relative; }
+
+/* Push seats 3 and 4 to the right of the aisle */
+.seat-box:nth-child(4n - 1) { grid-column: 4; }
+.seat-box:nth-child(4n) { grid-column: 5; }
+
+.seat-box input[type="checkbox"] { display: none; }
+
+.seat-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    background: var(--surface);
+    color: var(--text-main);
+    border: 2px solid var(--success);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.seat-label:hover {
+    background: #d1fae5;
+    transform: translateY(-2px);
+}
+
+/* Selected Seat */
+.seat-box input[type="checkbox"]:checked + .seat-label {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* Booked Seat (Disabled) */
+.seat-box input[type="checkbox"]:disabled + .seat-label {
+    background: #cbd5e1;
+    border-color: #94a3b8;
+    color: #64748b;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+.seat-box input[type="checkbox"]:disabled + .seat-label:hover {
+    transform: none;
+}
+
+/* --- 10. CHARTS & ANALYTICS --- */
+.chart-wrapper {
+    width: 48%;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 768px) {
+    .chart-wrapper {
+        width: 100%;
+        display: block;
+        margin-bottom: 20px;
+    }
+    .navbar { flex-wrap: wrap; }
+}

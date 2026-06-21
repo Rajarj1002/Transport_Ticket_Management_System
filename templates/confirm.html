@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="text-align: center;">
+    <h1 style="color: #2ecc71;">Booking Confirmed!</h1>
+    <div style="border: 2px dashed #ccc; padding: 20px; margin: 20px auto; max-width: 400px; text-align: left;">
+        <p><strong>Ticket ID:</strong> {{ ticket.ticket_id }}</p>
+        <p><strong>Passenger:</strong> {{ ticket.passenger_name }}</p>
+        <p><strong>Route:</strong> {{ ticket.source }} to {{ ticket.destination }}</p>
+        <p><strong>Seats:</strong> {{ ticket.seat_numbers }} ({{ ticket.seats_booked }} total)</p>
+        <p><strong>Total Fare:</strong> ₹{{ total_fare }}</p>
+    </div>
+    <a href="/download/{{ ticket.ticket_id }}"><button style="background: #e67e22;">Download PDF Ticket</button></a>
+</div>
+{% endblock %}

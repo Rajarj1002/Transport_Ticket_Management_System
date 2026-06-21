@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Find Your Route</h2>
+<form method="POST">
+    <div class="form-group"><input type="text" name="source" placeholder="Source City" required></div>
+    <div class="form-group"><input type="text" name="destination" placeholder="Destination City" required></div>
+    <button type="submit">Search</button>
+</form>
+
+<h3>Available Routes</h3>
+<table>
+    <tr><th>Route</th><th>Date</th><th>Available Seats</th><th>Fare</th><th>Action</th></tr>
+    {% for r in routes %}
+    <tr>
+        <td>{{ r.source }} to {{ r.destination }}</td>
+        <td>{{ r.travel_date }}</td>
+        <td>{{ r.available_seats }}/{{ r.total_seats }}</td>
+        <td>₹{{ r.fare }}</td>
+        <td><a href="/book/{{ r.route_id }}"><button>Book Now</button></a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

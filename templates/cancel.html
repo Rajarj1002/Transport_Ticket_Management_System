@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cancel Booking</h2>
+{% if success %}
+    <h3 style="color: #e74c3c;">Ticket Cancelled Successfully</h3>
+    <p>Refund Eligibility: {{ pct }}%</p>
+    <p><strong>Refund Amount: ₹{{ "%.2f"|format(refund) }}</strong></p>
+{% else %}
+    <form method="POST">
+        <div class="form-group">
+            <input type="number" name="ticket_id" placeholder="Enter Ticket ID to Cancel" required>
+        </div>
+        <p><em>Note: Refunds are 90% (≥24h), 50% (6-24h), 0% (<6h before travel).</em></p>
+        <button type="submit" style="background: #e74c3c;">Cancel Ticket</button>
+    </form>
+{% endif %}
+{% endblock %}

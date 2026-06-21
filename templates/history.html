@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Booking History</h2>
+<form method="POST">
+    <div class="form-group">
+        <input type="text" name="passenger_name" placeholder="Search by Passenger Name" required>
+    </div>
+    <button type="submit">View History</button>
+</form>
+
+{% if records %}
+<table>
+    <tr><th>ID</th><th>Route</th><th>Seats Booked</th><th>Seat Numbers</th><th>Status</th><th>Download</th></tr>
+    {% for r in records %}
+    <tr>
+        <td>{{ r.ticket_id }}</td>
+        <td>{{ r.source }} to {{ r.destination }}</td>
+        <td>{{ r.seats_booked }}</td>
+        <td>{{ r.seat_numbers }}</td>
+        <td class="status-{{ r.status }}">{{ r.status }}</td>
+        <td><a href="/download/{{ r.ticket_id }}">PDF</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

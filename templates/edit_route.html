@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Route: {{ route.source }} to {{ route.destination }}</h2>
+
+<form method="POST" style="background: #ecf0f1; padding: 20px; border-radius: 8px; max-width: 600px;">
+    <div class="form-group">
+        <label>Source City:</label>
+        <input type="text" name="source" value="{{ route.source }}" required>
+    </div>
+    <div class="form-group">
+        <label>Destination City:</label>
+        <input type="text" name="destination" value="{{ route.destination }}" required>
+    </div>
+    <div class="form-group">
+        <label>Travel Date & Time:</label>
+        <input type="text" name="travel_date" value="{{ route.travel_date }}" placeholder="YYYY-MM-DD HH:MM:SS" required>
+        <small>Format: YYYY-MM-DD HH:MM:SS</small>
+    </div>
+    <div class="form-group">
+        <label>Fare per Seat (₹):</label>
+        <input type="number" step="0.01" name="fare" value="{{ route.fare }}" required>
+    </div>
+    
+    <button type="submit" style="background: #f39c12;">Update Route</button>
+    <a href="/admin" style="margin-left: 10px; color: #e74c3c; text-decoration: none;">Cancel</a>
+</form>
+{% endblock %}

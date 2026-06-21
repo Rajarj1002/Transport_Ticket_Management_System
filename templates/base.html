@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Transport Reservation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        
+        {% if session.get('role') == 'admin' %}
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/logout" style="margin-left: auto; color: #e74c3c;">Logout (Admin)</a>
+            
+        {% elif session.get('role') == 'user' %}
+            <a href="/history">My Bookings</a>
+            <a href="/cancel">Cancel Ticket</a>
+            <a href="/logout" style="margin-left: auto; color: #e74c3c;">Logout ({{ session.get('username') }})</a>
+            
+        {% else %}
+            <div style="margin-left: auto; display: flex; gap: 20px;">
+                <a href="/login">User Login</a>
+                <a href="/register">Register</a>
+                <a href="/admin_login" style="color: #f1c40f;">Admin Login</a>
+            </div>
+        {% endif %}
+    </div>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

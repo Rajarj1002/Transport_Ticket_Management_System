@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<hr>
+
+<h3>➕ Add New Route</h3>
+<form action="/admin/add_route" method="POST" style="background: #ecf0f1; padding: 20px; border-radius: 8px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <input type="text" name="source" placeholder="Source City" required>
+        <input type="text" name="destination" placeholder="Destination City" required>
+        <input type="datetime-local" name="travel_date" required>
+        <input type="number" name="total_seats" placeholder="Total Seats (e.g. 40)" value="40" required>
+        <input type="number" step="0.01" name="fare" placeholder="Fare per Seat ($)" required>
+    </div>
+    <button type="submit" style="margin-top: 15px; background: #2ecc71;">Add Route</button>
+</form>
+
+<hr>
+
+<h3>🗺️ Manage Routes</h3>
+<table>
+    <tr>
+        <th>ID</th><th>Route</th><th>Date</th><th>Seats (Avail/Total)</th><th>Fare</th><th>Actions</th>
+    </tr>
+    {% for r in routes %}
+    <tr>
+        <td>{{ r.route_id }}</td>
+        <td>{{ r.source }} to {{ r.destination }}</td>
+        <td>{{ r.travel_date }}</td>
+        <td>{{ r.available_seats }} / {{ r.total_seats }}</td>
+        <td>₹{{ r.fare }}</td>
+        <td>
+            <a href="/admin/edit_route/{{ r.route_id }}">
+                <button style="background: #f1c40f; color: #333; padding: 5px 10px;">Edit</button>
+            </a>
+            <a href="/admin/delete_route/{{ r.route_id }}" onclick="return confirm('Are you sure you want to delete this route?');">
+                <button style="background: #e74c3c; padding: 5px 10px;">Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h3>🎟️ All Booked Tickets</h3>
+<table>
+    <tr><th>ID</th><th>Passenger</th><th>Route</th><th>Seats</th><th>Status</th></tr>
+    {% for t in tickets %}
+    <tr>
+        <td>{{ t.ticket_id }}</td>
+        <td>{{ t.passenger_name }}</td>
+        <td>{{ t.source }} - {{ t.destination }}</td>
+        <td>{{ t.seat_numbers }} ({{ t.seats_booked }})</td>
+        <td class="status-{{ t.status }}">{{ t.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

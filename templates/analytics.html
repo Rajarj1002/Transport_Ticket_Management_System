@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>System Analytics</h2>
+
+<div style="background: #ecf0f1; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <h3>Total Active Revenue: ${{ "%.2f"|format(revenue.total_revenue if revenue and revenue.total_revenue else 0) }}</h3>
+    <p>
+        Max Fare: ₹{{ "%.2f"|format(revenue.max_fare if revenue and revenue.max_fare else 0) }} | 
+        Min Fare: ₹{{ "%.2f"|format(revenue.min_fare if revenue and revenue.min_fare else 0) }}
+    </p>
+</div>
+
+<div class="chart-wrapper">
+    <canvas id="routeBarChart"></canvas>
+</div>
+<div class="chart-wrapper">
+    <canvas id="routePieChart"></canvas>
+</div>
+
+<script>
+    // FIX 2: Added "| safe" to prevent Jinja from converting quotes to HTML entities (&#34;)
+    const routeData = {{ route_bookings | tojson | safe }};
+    
+    // FIX 3: Added a fallback just in case route_bookings is null
+    const safeRouteData = routeData || [];
+    
+    const labels = safeRouteData.map(d => d.source + ' - ' + d.destination);
+    const data = safeRouteData.map(d => d.total_bookings);
+
+    // Bar Chart
+    new Chart(document.getElementById('routeBarChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{ label: 'Total Bookings per Route', data: data, backgroundColor: '#3498db' }]
+        }
+    });
+
+    // Pie Chart
+    new Chart(document.getElementById('routePieChart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{ data: data, backgroundColor: ['#2ecc71', '#e74c3c', '#f1c40f', '#9b59b6'] }]
+        }
+    });
+</script>
+{% endblock %}
